@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Как в волне критики не потерять себя — Алтынай Каримова</title>
+    <style>
+        /* Подключение стильных шрифтов */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;1,400&display=swap');
+
+        :root {
+            --bg-color: #fcfcfc;
+            --text-main: #1a1a1a;
+            --text-muted: #707070;
+            --accent-color: #e2b13c; /* Благородный золотой акцент */
+            --border-color: #efefef;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Детализованная, но нейтральная шапка независимого издания */
+        header {
+            border-bottom: 1px solid var(--border-color);
+            background-color: #ffffff;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-badge {
+            background: var(--text-main);
+            color: #fff;
+            font-weight: 600;
+            font-size: 0.75rem;
+            padding: 4px 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .site-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 500;
+            letter-spacing: -0.5px;
+        }
+
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-weight: 400;
+            transition: color 0.2s;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--text-main);
+        }
+
+        /* Контейнер статьи */
+        .main-container {
+            max-width: 680px;
+            margin: 80px auto;
+            padding: 0 20px;
+        }
+
+        /* Заметный, крупный заголовок */
+        .article-header {
+            margin-bottom: 45px;
+            position: relative;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.2rem;
+            line-height: 1.15;
+            font-weight: 500;
+            margin: 0 0 20px 0;
+            letter-spacing: -1px;
+        }
+
+        .article-meta {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .author-link {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px solid var(--text-main);
+        }
+
+        /* Текст статьи */
+        .article-content {
+            font-size: 1.15rem;
+            line-height: 1.75;
+            font-weight: 300;
+        }
+
+        .article-content p {
+            margin-bottom: 25px;
+        }
+
+        /* Минималистичный и интерактивный блок статистики */
+        .stats-wrapper {
+            margin-top: 70px;
+            padding-top: 30px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .stats-counter {
+            display: flex;
+            gap: 35px;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            user-select: none;
+        }
+
+        .stat-item.interactive {
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+
+        .stat-item.interactive:hover {
+            color: var(--text-main);
+        }
+
+        /* Тонкие геометричные иконки на чистом CSS */
+        .icon {
+            display: inline-block;
+            position: relative;
+            transition: transform 0.2s ease;
+        }
+
+        /* Кастомная иконка глаза */
+        .icon-eye {
+            width: 16px;
+            height: 10px;
+            border: 1.5px solid currentColor;
+            border-radius: 50% 50%;
+        }
+        .icon-eye::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: currentColor;
+            border-radius: 50%;
+            top: 3px;
+            left: 6px;
+        }
+
+        /* Кастомная иконка сердца */
+        .icon-heart {
+            width: 14px;
+            height: 14px;
+            background: currentColor;
+            transform: rotate(-45deg);
+            margin-top: 3px;
+        }
+        .icon-heart::before, .icon-heart::after {
+            content: "";
+            width: 14px;
+            height: 14px;
+            background: currentColor;
+            border-radius: 50%;
+            position: absolute;
+        }
+        .icon-heart::before { top: -7px; left: 0; }
+        .icon-heart::after { top: 0; right: -7px; }
+
+        /* Эффект при клике на лайк */
+        .stat-item.liked {
+            color: #e04646; /* Мягкий красный цвет при активации */
+        }
+        .stat-item.liked:hover {
+            color: #c93b3b;
+        }
+        .stat-item.liked .icon-heart {
+            transform: rotate(-45deg) scale(1.1);
+        }
+
+        .stat-value {
+            font-weight: 500;
+            color: var(--text-main);
+        }
+
+        .share-link {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            border-bottom: 1px dashed var(--text-muted);
+            transition: color 0.2s;
+        }
+
+        .share-link:hover {
+            color: var(--text-main);
+            border-bottom-color: var(--text-main);
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.3rem; }
+            .main-container { margin: 40px auto; }
+            .stats-wrapper { flex-direction: column; gap: 20px; align-items: flex-start; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <div class="logo-area">
+                <div class="logo-badge">Медиа</div>
+                <div class="site-title">Сигнал</div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="active">Статьи</a></li>
+                    <li><a href="#">Темы</a></li>
+                    <li><a href="#">О проекте</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <article>
+            <div class="article-header">
+                <h1>Как в волне критики не потерять себя</h1>
+                <div class="article-meta">
+                    <span>14 июня 2026</span>
+                    <span>•</span>
+                    <span>Автор: <a href="#" class="author-link">Алтынай Каримова</a></span>
+                </div>
+            </div>
+            
+            <div class="article-content">
+                <p>В эпоху мгновенных коммуникаций каждый из нас ежедневно сталкивается с огромным потоком чужих мнений. Профессиональная деятельность, творчество или просто высказанная вслух мысль мгновенно попадают под увеличительное стекло общественности. Критика стала доступной как никогда, но вместе с доступностью она потеряла свою былую избирательность.</p>
+                
+                <p>Как отличить конструктивный разбор от банального выплеска чужого негатива? Психологи утверждают, что первый шаг к сохранению внутренней стабильности — это проведение четкой границы между вашей личностью и продуктом вашей работы. Когда критикуют ваш проект, это не значит, что критикуют вас как человека.</p>
+                
+                <p>Оставаться верным своему вектору бывает трудно, особенно когда волна неодобрения кажется всепоглощающей. Однако именно в такие моменты формируется истинная аутентичность. Умение выслушать, отсеять лишнее и продолжить свой путь — главный навык современного человека.</p>
+            </div>
+
+            <!-- Минималистичный блок статистики -->
+            <div class="stats-wrapper">
+                <div class="stats-counter">
+                    <!-- Просмотры -->
+                    <div class="stat-item" title="Просмотры">
+                        <span class="icon icon-eye"></span>
+                        <span class="stat-value">867 556</span>
+                    </div>
+                    <!-- Интерактивные лайки -->
+                    <div class="stat-item interactive" id="like-btn" title="Поставить лайк">
+                        <span class="icon icon-heart"></span>
+                        <span class="stat-value" id="likes-count">213 452</span>
+                    </div>
+                </div>
+                <a href="#" class="share-link">Поделиться статьей</a>
+            </div>
+        </article>
+    </div>
+
+    <script>
+        // Интерактив для лайков в стиле минимализма
+        const likeBtn = document.getElementById('like-btn');
+        const likesCount = document.getElementById('likes-count');
+        let count = 213452;
+        let liked = false;
+
+        likeBtn.addEventListener('click', () => {
+            if (!liked) {
+                count++;
+                liked = true;
+                likeBtn.classList.add('liked');
+            } else {
+                count--;
+                liked = false;
+                likeBtn.classList.remove('liked');
+            }
+            // Форматирование числа с пробелами (213 453)
+            likesCount.innerText = count.toLocaleString('ru-RU');
+        });
+    </script>
+
+</body>
+</html>
